@@ -54,3 +54,5 @@ gem "jsonapi-serializer", "~> 2.2"
 
 gem "sidekiq", "~> 8.0"
 gem "sidekiq-cron", "~> 2.3"
+
+gem "rspec-rails", "~> 8.0", groups: [:development, :test]

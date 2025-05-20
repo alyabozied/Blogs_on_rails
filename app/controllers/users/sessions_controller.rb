@@ -3,7 +3,6 @@ class Users::SessionsController < Devise::SessionsController
   respond_to :json  
   private 
   def respond_with(resource, opts = {})
-    puts "JWT Secret: #{Devise::JWT.config.secret}"
     @token = request.env['warden-jwt_auth.token']
     headers['Authorization'] = @token
     render json: {
