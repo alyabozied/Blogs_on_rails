@@ -51,3 +51,6 @@ gem "rack-cors", "~> 3.0"
 gem "devise", "~> 4.9"
 gem "devise-jwt", "~> 0.12.1"
 gem "jsonapi-serializer", "~> 2.2"
+
+gem "sidekiq", "~> 8.0"
+gem "sidekiq-cron", "~> 2.3"

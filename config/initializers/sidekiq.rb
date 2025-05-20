@@ -1,0 +1,18 @@
+require 'sidekiq'
+require 'sidekiq-cron'
+
+Sidekiq::Cron::Job.load_from_hash!({
+  'delete_old_posts' => {
+    'cron'  => '* * * * *', # every hour
+    'class' => 'DeleteOldPostsJob'
+  }
+})
+
+
+Sidekiq.configure_server do |config|
+  config.redis = { url: 'redis://localhost:6379/0' }
+end
+
+Sidekiq.configure_client do |config|
+  config.redis = { url: 'redis://localhost:6379/0' }
+end

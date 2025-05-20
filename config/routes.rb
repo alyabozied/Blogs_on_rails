@@ -20,4 +20,9 @@ Rails.application.routes.draw do
   }
 
 
+  resources :posts  , only: %i[index show create update destroy] do 
+    resources :comments, only: %i[index create] 
+  end 
+  resources :tags , only: %i[create index ]
+
 end

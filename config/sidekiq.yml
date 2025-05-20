@@ -1,0 +1,7 @@
+:concurrency: 5
+:schedule:
+  delete_old_posts:
+    cron: "0 * * * *" # every hour, adjust as needed
+    class: DeleteOldPostsJob
+:queues:
+  - default
